@@ -5,7 +5,7 @@ require('dotenv').config()
 const express    = require('express')
 const http       = require('http')
 const { Server } = require('socket.io')
-const cors       = require('cors')
+const { guard, isAllowed } = require('./originGuard')
 const path       = require('path')
 
 const eventBus = require('./core/eventBus')
@@ -38,7 +38,7 @@ const ngrokManager  = require('./core/ngrokManager')
 const app    = express()
 const server = http.createServer(app)
 const io     = new Server(server, {
-  cors: { origin: '*', methods: ['GET', 'POST'] }
+  allowRequest: (req, done) => done(null, isAllowed(req))
 })
 
 // ── Port: baca dari .env → PORT, default 3000 ──────
@@ -47,6 +47,8 @@ const PORT = parseInt(process.env.PORT) || 3000
 // ──────────────────────────────────────────────────
 // Middleware
 // ──────────────────────────────────────────────────
+app.use(guard)
+
 // Simpan rawBody untuk validasi HMAC signature Saweria
 app.use((req, res, next) => {
   let data = ''
@@ -56,7 +58,6 @@ app.use((req, res, next) => {
 })
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
-app.use(cors())
 
 // ──────────────────────────────────────────────────
 // Static files
