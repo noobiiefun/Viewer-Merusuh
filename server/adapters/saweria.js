@@ -12,8 +12,8 @@ const eventBus = require('../core/eventBus')
 function validateSignature(rawBody, signature) {
   const streamKey = process.env.SAWERIA_STREAM_KEY
   if (!streamKey) {
-    console.warn('⚠️  SAWERIA_STREAM_KEY tidak di-set, skip validasi signature')
-    return true // dev mode: skip validasi
+    console.warn('🚨 SAWERIA_STREAM_KEY belum diisi — webhook ditolak')
+    return false
   }
 
   const expected = crypto

@@ -11,8 +11,8 @@ const eventBus = require('../core/eventBus')
 function validateApiKey(req) {
   const apiKey = process.env.TRAKTEER_API_KEY
   if (!apiKey) {
-    console.warn('⚠️  TRAKTEER_API_KEY tidak di-set, skip validasi')
-    return true
+    console.warn('🚨 TRAKTEER_API_KEY belum diisi — webhook ditolak')
+    return false
   }
   return req.headers['x-api-key'] === apiKey
 }

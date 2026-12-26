@@ -142,7 +142,7 @@ async function startNgrokTunnel() {
 
   const ngrok = require('@ngrok/ngrok')
   ngrokListener = await ngrok.forward({
-    addr: serverPort,
+    addr: `127.0.0.1:${parseInt(process.env.WEBHOOK_PORT) || Number(serverPort) + 10}`,
     authtoken: process.env.NGROK_AUTHTOKEN || undefined,
   })
   ngrokUrl = ngrokListener.url()

@@ -60,7 +60,7 @@ async function start({ authtoken, port }) {
   try {
     const ngrok = getNgrokLib();
     const listener = await ngrok.forward({
-      addr: port,
+      addr: require('../webhookServer').addr, // hanya server webhook
       authtoken,
     });
 
